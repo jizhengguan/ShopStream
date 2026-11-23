@@ -1,4 +1,4 @@
-﻿server:
+server:
   port: 8080
 spring:
   application:
@@ -11,6 +11,11 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
+  kafka:
+    bootstrap-servers: kafka:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.LongSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
 product:
   service:
     url: ${PRODUCT_SERVICE_URL:http://localhost:8081}
