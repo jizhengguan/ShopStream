@@ -13,6 +13,9 @@ spring:
     show-sql: true
   kafka:
     bootstrap-servers: kafka:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.LongSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
     consumer:
       group-id: product-service
       auto-offset-reset: earliest
