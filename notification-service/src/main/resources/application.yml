@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: notification-service
+  kafka:
+    bootstrap-servers: kafka:9092
+    consumer:
+      group-id: notification-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.LongDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+      properties:
+        spring.json.trusted.packages: hu.unimiskolc.dwa
+        spring.json.use.type.headers: false
+        spring.json.value.default.type: hu.unimiskolc.dwa.notification_service.NotificationMessage

@@ -82,6 +82,17 @@ services:
       kafka:
         condition: service_started
 
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    depends_on:
+      kafka:
+        condition: service_started
+      order-service:
+        condition: service_started
+      product-service:
+        condition: service_started
+
 volumes:
   product-data:
   order-data:
