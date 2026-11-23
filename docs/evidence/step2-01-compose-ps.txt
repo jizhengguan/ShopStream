@@ -1,0 +1,6 @@
+﻿NAME              IMAGE                        COMMAND                   SERVICE           CREATED          STATUS                    PORTS
+kafka             apache/kafka:4.0.0           "/__cacert_entrypoin鈥?   kafka             12 minutes ago   Up 12 minutes             0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+mysql-order       mysql:8.0                    "docker-entrypoint.s鈥?   mysql-order       29 minutes ago   Up 29 minutes (healthy)   0.0.0.0:3308->3306/tcp, [::]:3308->3306/tcp
+mysql-product     mysql:8.0                    "docker-entrypoint.s鈥?   mysql-product     29 minutes ago   Up 29 minutes (healthy)   0.0.0.0:3307->3306/tcp, [::]:3307->3306/tcp
+order-service     shopstream-order-service     "java -jar app.jar"       order-service     23 minutes ago   Up 23 minutes             0.0.0.0:8082->8080/tcp, [::]:8082->8080/tcp
+product-service   shopstream-product-service   "java -jar app.jar"       product-service   11 minutes ago   Up 11 minutes             0.0.0.0:8081->8080/tcp, [::]:8081->8080/tcp

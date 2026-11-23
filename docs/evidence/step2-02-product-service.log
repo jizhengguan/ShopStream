@@ -1,0 +1,206 @@
+﻿product-service  | 
+product-service  |   .   ____          _            __ _ _
+product-service  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+product-service  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+product-service  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+product-service  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+product-service  |  =========|_|==============|___/=/_/_/_/
+product-service  | 
+product-service  |  :: Spring Boot ::                (v4.2.0)
+product-service  | 
+product-service  | 2026-11-23T20:03:27.019Z  INFO 1 --- [product-service] [           main] h.u.d.p.ProductServiceApplication        : Starting ProductServiceApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+product-service  | 2026-11-23T20:03:27.022Z  INFO 1 --- [product-service] [           main] h.u.d.p.ProductServiceApplication        : No active profile set, falling back to 1 default profile: "default"
+product-service  | 2026-11-23T20:03:27.452Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+product-service  | 2026-11-23T20:03:27.487Z  INFO 1 --- [product-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 30 ms. Found 2 JPA repository interfaces.
+product-service  | 2026-11-23T20:03:27.857Z  INFO 1 --- [product-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+product-service  | 2026-11-23T20:03:27.867Z  INFO 1 --- [product-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+product-service  | 2026-11-23T20:03:27.868Z  INFO 1 --- [product-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+product-service  | 2026-11-23T20:03:27.883Z  INFO 1 --- [product-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 825 ms
+product-service  | 2026-11-23T20:03:27.994Z  INFO 1 --- [product-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+product-service  | 2026-11-23T20:03:28.033Z  INFO 1 --- [product-service] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+product-service  | 2026-11-23T20:03:28.280Z  INFO 1 --- [product-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+product-service  | 2026-11-23T20:03:28.298Z  INFO 1 --- [product-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+product-service  | 2026-11-23T20:03:28.395Z  INFO 1 --- [product-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@73dbe25
+product-service  | 2026-11-23T20:03:28.396Z  INFO 1 --- [product-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+product-service  | 2026-11-23T20:03:28.440Z  INFO 1 --- [product-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+product-service  | 	Database JDBC URL [jdbc:mysql://mysql-product:3306/productdb?useSSL=false&allowPublicKeyRetrieval=true]
+product-service  | 	Database driver: MySQL Connector/J
+product-service  | 	Database dialect: MySQLDialect
+product-service  | 	Database version: 8.0.46
+product-service  | 	Default catalog/schema: productdb/undefined
+product-service  | 	Autocommit mode: undefined/unknown
+product-service  | 	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+product-service  | 	JDBC fetch size: none
+product-service  | 	Pool: DataSourceConnectionProvider
+product-service  | 	Minimum pool size: undefined/unknown
+product-service  | 	Maximum pool size: undefined/unknown
+product-service  | 2026-11-23T20:03:28.850Z  INFO 1 --- [product-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+product-service  | 2026-11-23T20:03:28.884Z  INFO 1 --- [product-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+product-service  | 2026-11-23T20:03:28.930Z  INFO 1 --- [product-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+product-service  | 2026-11-23T20:03:29.051Z  WARN 1 --- [product-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+product-service  | 2026-11-23T20:03:29.369Z  INFO 1 --- [product-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+product-service  | 2026-11-23T20:03:29.395Z  INFO 1 --- [product-service] [           main] o.a.kafka.common.config.AbstractConfig   : ConsumerConfig values: 
+product-service  | 	allow.auto.create.topics = true
+product-service  | 	auto.commit.interval.ms = 5000
+product-service  | 	auto.offset.reset = earliest
+product-service  | 	bootstrap.resolve.timeout.ms = 0
+product-service  | 	bootstrap.servers = [kafka:9092]
+product-service  | 	check.crcs = true
+product-service  | 	client.dns.lookup = use_all_dns_ips
+product-service  | 	client.id = consumer-product-service-1
+product-service  | 	client.rack = 
+product-service  | 	config.providers = []
+product-service  | 	connections.max.idle.ms = 540000
+product-service  | 	default.api.timeout.ms = 60000
+product-service  | 	enable.auto.commit = false
+product-service  | 	enable.metrics.push = true
+product-service  | 	exclude.internal.topics = true
+product-service  | 	fetch.max.bytes = 52428800
+product-service  | 	fetch.max.wait.ms = 500
+product-service  | 	fetch.min.bytes = 1
+product-service  | 	group.id = product-service
+product-service  | 	group.instance.id = null
+product-service  | 	group.protocol = classic
+product-service  | 	group.remote.assignor = null
+product-service  | 	heartbeat.interval.ms = 3000
+product-service  | 	interceptor.classes = []
+product-service  | 	internal.throw.on.fetch.stable.offset.unsupported = false
+product-service  | 	isolation.level = read_uncommitted
+product-service  | 	key.deserializer = class org.apache.kafka.common.serialization.LongDeserializer
+product-service  | 	max.partition.fetch.bytes = 1048576
+product-service  | 	max.poll.interval.ms = 300000
+product-service  | 	max.poll.records = 500
+product-service  | 	metadata.cluster.check.enable = true
+product-service  | 	metadata.max.age.ms = 300000
+product-service  | 	metadata.recovery.rebootstrap.trigger.ms = 300000
+product-service  | 	metadata.recovery.strategy = rebootstrap
+product-service  | 	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+product-service  | 	metrics.num.samples = 2
+product-service  | 	metrics.recording.level = INFO
+product-service  | 	metrics.sample.window.ms = 30000
+product-service  | 	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+product-service  | 	receive.buffer.bytes = 65536
+product-service  | 	reconnect.backoff.max.ms = 1000
+product-service  | 	reconnect.backoff.ms = 50
+product-service  | 	request.timeout.ms = 30000
+product-service  | 	retry.backoff.max.ms = 1000
+product-service  | 	retry.backoff.ms = 100
+product-service  | 	sasl.client.callback.handler.class = null
+product-service  | 	sasl.jaas.config = null
+product-service  | 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+product-service  | 	sasl.kerberos.min.time.before.relogin = 60000
+product-service  | 	sasl.kerberos.service.name = null
+product-service  | 	sasl.kerberos.ticket.renew.jitter = 0.05
+product-service  | 	sasl.kerberos.ticket.renew.window.factor = 0.8
+product-service  | 	sasl.login.callback.handler.class = null
+product-service  | 	sasl.login.class = null
+product-service  | 	sasl.login.connect.timeout.ms = null
+product-service  | 	sasl.login.read.timeout.ms = null
+product-service  | 	sasl.login.refresh.buffer.seconds = 300
+product-service  | 	sasl.login.refresh.min.period.seconds = 60
+product-service  | 	sasl.login.refresh.window.factor = 0.8
+product-service  | 	sasl.login.refresh.window.jitter = 0.05
+product-service  | 	sasl.login.retry.backoff.max.ms = 10000
+product-service  | 	sasl.login.retry.backoff.ms = 100
+product-service  | 	sasl.mechanism = GSSAPI
+product-service  | 	sasl.oauthbearer.allow.unverified.audience = false
+product-service  | 	sasl.oauthbearer.allow.unverified.issuer = false
+product-service  | 	sasl.oauthbearer.assertion.algorithm = RS256
+product-service  | 	sasl.oauthbearer.assertion.claim.aud = null
+product-service  | 	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+product-service  | 	sasl.oauthbearer.assertion.claim.iss = null
+product-service  | 	sasl.oauthbearer.assertion.claim.jti.include = false
+product-service  | 	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+product-service  | 	sasl.oauthbearer.assertion.claim.sub = null
+product-service  | 	sasl.oauthbearer.assertion.file = null
+product-service  | 	sasl.oauthbearer.assertion.private.key.file = null
+product-service  | 	sasl.oauthbearer.assertion.private.key.passphrase = null
+product-service  | 	sasl.oauthbearer.assertion.template.file = null
+product-service  | 	sasl.oauthbearer.client.credentials.client.id = null
+product-service  | 	sasl.oauthbearer.client.credentials.client.secret = null
+product-service  | 	sasl.oauthbearer.clock.skew.seconds = 30
+product-service  | 	sasl.oauthbearer.expected.audience = []
+product-service  | 	sasl.oauthbearer.expected.issuer = null
+product-service  | 	sasl.oauthbearer.header.urlencode = false
+product-service  | 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+product-service  | 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+product-service  | 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+product-service  | 	sasl.oauthbearer.jwks.endpoint.url = null
+product-service  | 	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+product-service  | 	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+product-service  | 	sasl.oauthbearer.scope = null
+product-service  | 	sasl.oauthbearer.scope.claim.name = scope
+product-service  | 	sasl.oauthbearer.sub.claim.name = sub
+product-service  | 	sasl.oauthbearer.token.endpoint.url = null
+product-service  | 	security.protocol = PLAINTEXT
+product-service  | 	security.providers = null
+product-service  | 	send.buffer.bytes = 131072
+product-service  | 	session.timeout.ms = 45000
+product-service  | 	share.acknowledgement.mode = implicit
+product-service  | 	share.acquire.mode = BATCH_OPTIMIZED
+product-service  | 	socket.connection.setup.timeout.max.ms = 30000
+product-service  | 	socket.connection.setup.timeout.ms = 10000
+product-service  | 	ssl.cipher.suites = []
+product-service  | 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+product-service  | 	ssl.endpoint.identification.algorithm = https
+product-service  | 	ssl.engine.factory.class = null
+product-service  | 	ssl.key.password = null
+product-service  | 	ssl.keymanager.algorithm = SunX509
+product-service  | 	ssl.keystore.certificate.chain = null
+product-service  | 	ssl.keystore.key = null
+product-service  | 	ssl.keystore.location = null
+product-service  | 	ssl.keystore.password = null
+product-service  | 	ssl.keystore.type = JKS
+product-service  | 	ssl.protocol = TLSv1.3
+product-service  | 	ssl.provider = null
+product-service  | 	ssl.secure.random.implementation = null
+product-service  | 	ssl.trustmanager.algorithm = PKIX
+product-service  | 	ssl.truststore.certificates = null
+product-service  | 	ssl.truststore.location = null
+product-service  | 	ssl.truststore.password = null
+product-service  | 	ssl.truststore.type = JKS
+product-service  | 	value.deserializer = class org.springframework.kafka.support.serializer.JacksonJsonDeserializer
+product-service  | 
+product-service  | 2026-11-23T20:03:29.414Z  INFO 1 --- [product-service] [           main] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+product-service  | 2026-11-23T20:03:29.559Z  INFO 1 --- [product-service] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-product-service-1, groupId=product-service] 
+product-service  | ****************************************************************
+product-service  | * The consumer rebalance protocol (KIP-848) is production-ready!
+product-service  | * Set the consumer configuration group.protocol=consumer to try it out.
+product-service  | * See https://kafka.apache.org/documentation/#consumer_rebalance_protocol
+product-service  | ****************************************************************
+product-service  | 2026-11-23T20:03:29.573Z  INFO 1 --- [product-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+product-service  | 2026-11-23T20:03:29.573Z  INFO 1 --- [product-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+product-service  | 2026-11-23T20:03:29.573Z  INFO 1 --- [product-service] [           main] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1795464209572
+product-service  | 2026-11-23T20:03:29.575Z  INFO 1 --- [product-service] [           main] o.a.k.c.c.i.ClassicKafkaConsumer         : [Consumer clientId=consumer-product-service-1, groupId=product-service] Subscribed to topic(s): order-events
+product-service  | 2026-11-23T20:03:29.591Z  INFO 1 --- [product-service] [           main] h.u.d.p.ProductServiceApplication        : Started ProductServiceApplication in 2.846 seconds (process running for 3.182)
+product-service  | 2026-11-23T20:03:29.779Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] org.apache.kafka.clients.Metadata        : [Consumer clientId=consumer-product-service-1, groupId=product-service] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+product-service  | 2026-11-23T20:03:29.781Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-product-service-1, groupId=product-service] Discovered group coordinator kafka:9092 (id: +1 rack: null isFenced: false)
+product-service  | 2026-11-23T20:03:29.782Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-product-service-1, groupId=product-service] (Re-)joining group
+product-service  | 2026-11-23T20:03:29.791Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-product-service-1, groupId=product-service] Request joining group due to: need to re-join with the given member-id: consumer-product-service-1-3eb1a36e-2980-4db2-933e-2cfa4310c8e0
+product-service  | 2026-11-23T20:03:29.791Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-product-service-1, groupId=product-service] (Re-)joining group
+product-service  | 2026-11-23T20:03:32.798Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-product-service-1, groupId=product-service] Successfully joined group with generation Generation{generationId=3, memberId='consumer-product-service-1-3eb1a36e-2980-4db2-933e-2cfa4310c8e0', protocol='range'}
+product-service  | 2026-11-23T20:03:32.802Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-product-service-1, groupId=product-service] Finished assignment for group at generation 3: {consumer-product-service-1-3eb1a36e-2980-4db2-933e-2cfa4310c8e0=Assignment(partitions=[order-events-0])}
+product-service  | 2026-11-23T20:03:32.815Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-product-service-1, groupId=product-service] Successfully synced group in generation Generation{generationId=3, memberId='consumer-product-service-1-3eb1a36e-2980-4db2-933e-2cfa4310c8e0', protocol='range'}
+product-service  | 2026-11-23T20:03:32.815Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-product-service-1, groupId=product-service] Notifying assignor about the new Assignment(partitions=[order-events-0])
+product-service  | 2026-11-23T20:03:32.816Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] k.c.c.i.ConsumerRebalanceListenerInvoker : [Consumer clientId=consumer-product-service-1, groupId=product-service] Adding newly assigned partitions: [order-events-0]
+product-service  | 2026-11-23T20:03:32.824Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.ConsumerCoordinator  : [Consumer clientId=consumer-product-service-1, groupId=product-service] Found no committed offset for partition order-events-0
+product-service  | 2026-11-23T20:03:32.837Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.a.k.c.c.internals.SubscriptionState    : [Consumer clientId=consumer-product-service-1, groupId=product-service] Resetting offset for partition order-events-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1 rack: null isFenced: false)], epoch=0}}.
+product-service  | 2026-11-23T20:03:32.837Z  INFO 1 --- [product-service] [ntainer#0-0-C-1] o.s.k.l.KafkaMessageListenerContainer    : product-service: partitions assigned: [order-events-0]
+product-service  | Hibernate: select count(*) from processed_orders po1_0 where po1_0.order_id=?
+product-service  | Hibernate: select p1_0.id,p1_0.category,p1_0.description,p1_0.name,p1_0.price,p1_0.stock from products p1_0 where p1_0.id=?
+product-service  | Stock reserved for order: 3
+product-service  | Hibernate: select po1_0.order_id from processed_orders po1_0 where po1_0.order_id=?
+product-service  | Hibernate: insert into processed_orders (order_id) values (?)
+product-service  | Hibernate: update products set category=?,description=?,name=?,price=?,stock=? where id=?
+product-service  | 2026-11-23T20:05:16.484Z  INFO 1 --- [product-service] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+product-service  | 2026-11-23T20:05:16.484Z  INFO 1 --- [product-service] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+product-service  | 2026-11-23T20:05:16.485Z  INFO 1 --- [product-service] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+product-service  | Hibernate: select p1_0.id,p1_0.category,p1_0.description,p1_0.name,p1_0.price,p1_0.stock from products p1_0 where p1_0.id=?
+product-service  | Hibernate: select p1_0.id,p1_0.category,p1_0.description,p1_0.name,p1_0.price,p1_0.stock from products p1_0 where p1_0.id=?
+product-service  | Hibernate: select count(*) from processed_orders po1_0 where po1_0.order_id=?
+product-service  | Hibernate: select p1_0.id,p1_0.category,p1_0.description,p1_0.name,p1_0.price,p1_0.stock from products p1_0 where p1_0.id=?
+product-service  | Stock reserved for order: 4
+product-service  | Hibernate: select po1_0.order_id from processed_orders po1_0 where po1_0.order_id=?
+product-service  | Hibernate: insert into processed_orders (order_id) values (?)
+product-service  | Hibernate: update products set category=?,description=?,name=?,price=?,stock=? where id=?
+product-service  | Hibernate: select p1_0.id,p1_0.category,p1_0.description,p1_0.name,p1_0.price,p1_0.stock from products p1_0 where p1_0.id=?

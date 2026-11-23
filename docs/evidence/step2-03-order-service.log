@@ -1,0 +1,570 @@
+﻿order-service  | 
+order-service  |   .   ____          _            __ _ _
+order-service  |  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+order-service  | ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+order-service  |  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+order-service  |   '  |____| .__|_| |_|_| |_\__, | / / / /
+order-service  |  =========|_|==============|___/=/_/_/_/
+order-service  | 
+order-service  |  :: Spring Boot ::                (v4.2.0)
+order-service  | 
+order-service  | 2026-11-23T19:52:13.852Z  INFO 1 --- [order-service] [           main] h.u.d.o.OrderServiceApplication          : Starting OrderServiceApplication v0.0.1-SNAPSHOT using Java 21.0.13.1 with PID 1 (/app/app.jar started by root in /app)
+order-service  | 2026-11-23T19:52:13.857Z  INFO 1 --- [order-service] [           main] h.u.d.o.OrderServiceApplication          : No active profile set, falling back to 1 default profile: "default"
+order-service  | 2026-11-23T19:52:14.330Z  INFO 1 --- [order-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+order-service  | 2026-11-23T19:52:14.363Z  INFO 1 --- [order-service] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 27 ms. Found 1 JPA repository interface.
+order-service  | 2026-11-23T19:52:14.722Z  INFO 1 --- [order-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+order-service  | 2026-11-23T19:52:14.736Z  INFO 1 --- [order-service] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+order-service  | 2026-11-23T19:52:14.736Z  INFO 1 --- [order-service] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.27]
+order-service  | 2026-11-23T19:52:14.760Z  INFO 1 --- [order-service] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 864 ms
+order-service  | 2026-11-23T19:52:14.978Z  INFO 1 --- [order-service] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+order-service  | 2026-11-23T19:52:15.012Z  INFO 1 --- [order-service] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+order-service  | 2026-11-23T19:52:15.256Z  INFO 1 --- [order-service] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+order-service  | 2026-11-23T19:52:15.277Z  INFO 1 --- [order-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+order-service  | 2026-11-23T19:52:15.402Z  INFO 1 --- [order-service] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@351ede23
+order-service  | 2026-11-23T19:52:15.403Z  INFO 1 --- [order-service] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+order-service  | 2026-11-23T19:52:15.455Z  INFO 1 --- [order-service] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+order-service  | 	Database JDBC URL [jdbc:mysql://mysql-order:3306/orderdb?useSSL=false&allowPublicKeyRetrieval=true]
+order-service  | 	Database driver: MySQL Connector/J
+order-service  | 	Database dialect: MySQLDialect
+order-service  | 	Database version: 8.0.46
+order-service  | 	Default catalog/schema: orderdb/undefined
+order-service  | 	Autocommit mode: undefined/unknown
+order-service  | 	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+order-service  | 	JDBC fetch size: none
+order-service  | 	Pool: DataSourceConnectionProvider
+order-service  | 	Minimum pool size: undefined/unknown
+order-service  | 	Maximum pool size: undefined/unknown
+order-service  | 2026-11-23T19:52:15.976Z  INFO 1 --- [order-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+order-service  | 2026-11-23T19:52:16.016Z  INFO 1 --- [order-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+order-service  | 2026-11-23T19:52:16.080Z  INFO 1 --- [order-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+order-service  | 2026-11-23T19:52:16.210Z  WARN 1 --- [order-service] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+order-service  | 2026-11-23T19:52:16.524Z  INFO 1 --- [order-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+order-service  | 2026-11-23T19:52:16.542Z  INFO 1 --- [order-service] [           main] h.u.d.o.OrderServiceApplication          : Started OrderServiceApplication in 2.955 seconds (process running for 3.378)
+order-service  | 2026-11-23T19:53:15.853Z  INFO 1 --- [order-service] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+order-service  | 2026-11-23T19:53:15.853Z  INFO 1 --- [order-service] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+order-service  | 2026-11-23T19:53:15.854Z  INFO 1 --- [order-service] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+order-service  | Hibernate: select o1_0.id,o1_0.status,o1_0.total_price from orders o1_0 where o1_0.id=?
+order-service  | 2026-11-23T19:53:15.948Z ERROR 1 --- [order-service] [nio-8080-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.NoSuchElementException: No value present] with root cause
+order-service  | 
+order-service  | java.util.NoSuchElementException: No value present
+order-service  | 	at java.base/java.util.Optional.orElseThrow(Unknown Source) ~[na:na]
+order-service  | 	at hu.unimiskolc.dwa.order_service.OrderController.getOrder(OrderController.java:20) ~[!/:0.0.1-SNAPSHOT]
+order-service  | 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+order-service  | 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+order-service  | 
+order-service  | Hibernate: select o1_0.id,o1_0.status,o1_0.total_price from orders o1_0 where o1_0.id=?
+order-service  | 2026-11-23T19:53:26.048Z ERROR 1 --- [order-service] [nio-8080-exec-2] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.NoSuchElementException: No value present] with root cause
+order-service  | 
+order-service  | java.util.NoSuchElementException: No value present
+order-service  | 	at java.base/java.util.Optional.orElseThrow(Unknown Source) ~[na:na]
+order-service  | 	at hu.unimiskolc.dwa.order_service.OrderController.getOrder(OrderController.java:20) ~[!/:0.0.1-SNAPSHOT]
+order-service  | 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+order-service  | 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+order-service  | 
+order-service  | Hibernate: select o1_0.id,o1_0.status,o1_0.total_price from orders o1_0 where o1_0.id=?
+order-service  | 2026-11-23T19:53:36.097Z ERROR 1 --- [order-service] [nio-8080-exec-4] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.NoSuchElementException: No value present] with root cause
+order-service  | 
+order-service  | java.util.NoSuchElementException: No value present
+order-service  | 	at java.base/java.util.Optional.orElseThrow(Unknown Source) ~[na:na]
+order-service  | 	at hu.unimiskolc.dwa.order_service.OrderController.getOrder(OrderController.java:20) ~[!/:0.0.1-SNAPSHOT]
+order-service  | 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+order-service  | 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+order-service  | 
+order-service  | Hibernate: select o1_0.id,o1_0.status,o1_0.total_price from orders o1_0 where o1_0.id=?
+order-service  | 2026-11-23T19:53:46.148Z ERROR 1 --- [order-service] [nio-8080-exec-3] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.NoSuchElementException: No value present] with root cause
+order-service  | 
+order-service  | java.util.NoSuchElementException: No value present
+order-service  | 	at java.base/java.util.Optional.orElseThrow(Unknown Source) ~[na:na]
+order-service  | 	at hu.unimiskolc.dwa.order_service.OrderController.getOrder(OrderController.java:20) ~[!/:0.0.1-SNAPSHOT]
+order-service  | 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+order-service  | 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+order-service  | 
+order-service  | Hibernate: select o1_0.id,o1_0.status,o1_0.total_price from orders o1_0 where o1_0.id=?
+order-service  | 2026-11-23T19:53:56.202Z ERROR 1 --- [order-service] [nio-8080-exec-5] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.NoSuchElementException: No value present] with root cause
+order-service  | 
+order-service  | java.util.NoSuchElementException: No value present
+order-service  | 	at java.base/java.util.Optional.orElseThrow(Unknown Source) ~[na:na]
+order-service  | 	at hu.unimiskolc.dwa.order_service.OrderController.getOrder(OrderController.java:20) ~[!/:0.0.1-SNAPSHOT]
+order-service  | 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+order-service  | 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+order-service  | 
+order-service  | Hibernate: select o1_0.id,o1_0.status,o1_0.total_price from orders o1_0 where o1_0.id=?
+order-service  | 2026-11-23T19:54:06.251Z ERROR 1 --- [order-service] [nio-8080-exec-6] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.NoSuchElementException: No value present] with root cause
+order-service  | 
+order-service  | java.util.NoSuchElementException: No value present
+order-service  | 	at java.base/java.util.Optional.orElseThrow(Unknown Source) ~[na:na]
+order-service  | 	at hu.unimiskolc.dwa.order_service.OrderController.getOrder(OrderController.java:20) ~[!/:0.0.1-SNAPSHOT]
+order-service  | 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+order-service  | 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+order-service  | 
+order-service  | Hibernate: select o1_0.id,o1_0.status,o1_0.total_price from orders o1_0 where o1_0.id=?
+order-service  | 2026-11-23T19:56:00.182Z ERROR 1 --- [order-service] [nio-8080-exec-7] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: java.util.NoSuchElementException: No value present] with root cause
+order-service  | 
+order-service  | java.util.NoSuchElementException: No value present
+order-service  | 	at java.base/java.util.Optional.orElseThrow(Unknown Source) ~[na:na]
+order-service  | 	at hu.unimiskolc.dwa.order_service.OrderController.getOrder(OrderController.java:20) ~[!/:0.0.1-SNAPSHOT]
+order-service  | 	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(Unknown Source) ~[na:na]
+order-service  | 	at java.base/java.lang.reflect.Method.invoke(Unknown Source) ~[na:na]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872) ~[spring-webmvc-7.1.0.jar!/:7.1.0]
+order-service  | 	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.27.jar!/:6.1]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar!/:7.1.0]
+order-service  | 	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+order-service  | 	at java.base/java.lang.Thread.run(Unknown Source) ~[na:na]
+order-service  | 
+order-service  | Hibernate: insert into orders (status,total_price) values (?,?)
+order-service  | Hibernate: insert into order_items (order_id,product_id,quantity) values (?,?,?)
+order-service  | 2026-11-23T19:56:06.376Z  INFO 1 --- [order-service] [nio-8080-exec-8] o.a.kafka.common.config.AbstractConfig   : ProducerConfig values: 
+order-service  | 	acks = -1
+order-service  | 	batch.size = 16384
+order-service  | 	bootstrap.resolve.timeout.ms = 0
+order-service  | 	bootstrap.servers = [kafka:9092]
+order-service  | 	buffer.memory = 33554432
+order-service  | 	buffer.memory.allocation.strategy = full
+order-service  | 	client.dns.lookup = use_all_dns_ips
+order-service  | 	client.id = order-service-producer-1
+order-service  | 	client.rack = 
+order-service  | 	compression.gzip.level = -1
+order-service  | 	compression.lz4.level = 9
+order-service  | 	compression.type = none
+order-service  | 	compression.zstd.level = 3
+order-service  | 	config.providers = []
+order-service  | 	connections.max.idle.ms = 540000
+order-service  | 	delivery.timeout.ms = 120000
+order-service  | 	enable.idempotence = true
+order-service  | 	enable.metrics.push = true
+order-service  | 	interceptor.classes = []
+order-service  | 	key.serializer = class org.apache.kafka.common.serialization.LongSerializer
+order-service  | 	linger.ms = 5
+order-service  | 	max.block.ms = 60000
+order-service  | 	max.in.flight.requests.per.connection = 5
+order-service  | 	max.request.size = 1048576
+order-service  | 	metadata.cluster.check.enable = true
+order-service  | 	metadata.max.age.ms = 300000
+order-service  | 	metadata.max.idle.ms = 300000
+order-service  | 	metadata.recovery.rebootstrap.trigger.ms = 300000
+order-service  | 	metadata.recovery.strategy = rebootstrap
+order-service  | 	metric.reporters = [org.apache.kafka.common.metrics.JmxReporter]
+order-service  | 	metrics.num.samples = 2
+order-service  | 	metrics.recording.level = INFO
+order-service  | 	metrics.sample.window.ms = 30000
+order-service  | 	partitioner.adaptive.partitioning.enable = true
+order-service  | 	partitioner.availability.timeout.ms = 0
+order-service  | 	partitioner.class = null
+order-service  | 	partitioner.ignore.keys = false
+order-service  | 	partitioner.rack.aware = false
+order-service  | 	receive.buffer.bytes = 32768
+order-service  | 	reconnect.backoff.max.ms = 1000
+order-service  | 	reconnect.backoff.ms = 50
+order-service  | 	request.timeout.ms = 30000
+order-service  | 	retries = 2147483647
+order-service  | 	retry.backoff.max.ms = 1000
+order-service  | 	retry.backoff.ms = 100
+order-service  | 	sasl.client.callback.handler.class = null
+order-service  | 	sasl.jaas.config = null
+order-service  | 	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+order-service  | 	sasl.kerberos.min.time.before.relogin = 60000
+order-service  | 	sasl.kerberos.service.name = null
+order-service  | 	sasl.kerberos.ticket.renew.jitter = 0.05
+order-service  | 	sasl.kerberos.ticket.renew.window.factor = 0.8
+order-service  | 	sasl.login.callback.handler.class = null
+order-service  | 	sasl.login.class = null
+order-service  | 	sasl.login.connect.timeout.ms = null
+order-service  | 	sasl.login.read.timeout.ms = null
+order-service  | 	sasl.login.refresh.buffer.seconds = 300
+order-service  | 	sasl.login.refresh.min.period.seconds = 60
+order-service  | 	sasl.login.refresh.window.factor = 0.8
+order-service  | 	sasl.login.refresh.window.jitter = 0.05
+order-service  | 	sasl.login.retry.backoff.max.ms = 10000
+order-service  | 	sasl.login.retry.backoff.ms = 100
+order-service  | 	sasl.mechanism = GSSAPI
+order-service  | 	sasl.oauthbearer.allow.unverified.audience = false
+order-service  | 	sasl.oauthbearer.allow.unverified.issuer = false
+order-service  | 	sasl.oauthbearer.assertion.algorithm = RS256
+order-service  | 	sasl.oauthbearer.assertion.claim.aud = null
+order-service  | 	sasl.oauthbearer.assertion.claim.exp.seconds = 300
+order-service  | 	sasl.oauthbearer.assertion.claim.iss = null
+order-service  | 	sasl.oauthbearer.assertion.claim.jti.include = false
+order-service  | 	sasl.oauthbearer.assertion.claim.nbf.seconds = 60
+order-service  | 	sasl.oauthbearer.assertion.claim.sub = null
+order-service  | 	sasl.oauthbearer.assertion.file = null
+order-service  | 	sasl.oauthbearer.assertion.private.key.file = null
+order-service  | 	sasl.oauthbearer.assertion.private.key.passphrase = null
+order-service  | 	sasl.oauthbearer.assertion.template.file = null
+order-service  | 	sasl.oauthbearer.client.credentials.client.id = null
+order-service  | 	sasl.oauthbearer.client.credentials.client.secret = null
+order-service  | 	sasl.oauthbearer.clock.skew.seconds = 30
+order-service  | 	sasl.oauthbearer.expected.audience = []
+order-service  | 	sasl.oauthbearer.expected.issuer = null
+order-service  | 	sasl.oauthbearer.header.urlencode = false
+order-service  | 	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+order-service  | 	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+order-service  | 	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+order-service  | 	sasl.oauthbearer.jwks.endpoint.url = null
+order-service  | 	sasl.oauthbearer.jwt.retriever.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtRetriever
+order-service  | 	sasl.oauthbearer.jwt.validator.class = class org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator
+order-service  | 	sasl.oauthbearer.scope = null
+order-service  | 	sasl.oauthbearer.scope.claim.name = scope
+order-service  | 	sasl.oauthbearer.sub.claim.name = sub
+order-service  | 	sasl.oauthbearer.token.endpoint.url = null
+order-service  | 	security.protocol = PLAINTEXT
+order-service  | 	security.providers = null
+order-service  | 	send.buffer.bytes = 131072
+order-service  | 	socket.connection.setup.timeout.max.ms = 30000
+order-service  | 	socket.connection.setup.timeout.ms = 10000
+order-service  | 	ssl.cipher.suites = []
+order-service  | 	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+order-service  | 	ssl.endpoint.identification.algorithm = https
+order-service  | 	ssl.engine.factory.class = null
+order-service  | 	ssl.key.password = null
+order-service  | 	ssl.keymanager.algorithm = SunX509
+order-service  | 	ssl.keystore.certificate.chain = null
+order-service  | 	ssl.keystore.key = null
+order-service  | 	ssl.keystore.location = null
+order-service  | 	ssl.keystore.password = null
+order-service  | 	ssl.keystore.type = JKS
+order-service  | 	ssl.protocol = TLSv1.3
+order-service  | 	ssl.provider = null
+order-service  | 	ssl.secure.random.implementation = null
+order-service  | 	ssl.trustmanager.algorithm = PKIX
+order-service  | 	ssl.truststore.certificates = null
+order-service  | 	ssl.truststore.location = null
+order-service  | 	ssl.truststore.password = null
+order-service  | 	ssl.truststore.type = JKS
+order-service  | 	transaction.timeout.ms = 60000
+order-service  | 	transaction.two.phase.commit.enable = false
+order-service  | 	transactional.id = null
+order-service  | 	value.serializer = class org.springframework.kafka.support.serializer.JacksonJsonSerializer
+order-service  | 
+order-service  | 2026-11-23T19:56:06.416Z  INFO 1 --- [order-service] [nio-8080-exec-8] o.a.k.c.t.i.KafkaMetricsCollector        : initializing Kafka metrics collector
+order-service  | 2026-11-23T19:56:06.516Z  INFO 1 --- [order-service] [nio-8080-exec-8] o.a.k.clients.producer.KafkaProducer     : [Producer clientId=order-service-producer-1] Instantiated an idempotent producer.
+order-service  | 2026-11-23T19:56:06.551Z  INFO 1 --- [order-service] [nio-8080-exec-8] o.a.k.c.utils.internals.AppInfoParser    : Kafka version: 4.4.0
+order-service  | 2026-11-23T19:56:06.551Z  INFO 1 --- [order-service] [nio-8080-exec-8] o.a.k.c.utils.internals.AppInfoParser    : Kafka commitId: 1156b2752aaa28ea
+order-service  | 2026-11-23T19:56:06.551Z  INFO 1 --- [order-service] [nio-8080-exec-8] o.a.k.c.utils.internals.AppInfoParser    : Kafka startTimeMs: 1795463766549
+order-service  | 2026-11-23T19:56:06.842Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+order-service  | Sent OrderPlaced event for order: 1
+order-service  | 2026-11-23T19:56:06.950Z  INFO 1 --- [order-service] [vice-producer-1] o.a.k.c.p.internals.TransactionManager   : [Producer clientId=order-service-producer-1] ProducerId set to 0 with epoch 0
+order-service  | Hibernate: select o1_0.id,o1_0.status,o1_0.total_price from orders o1_0 where o1_0.id=?
+order-service  | Hibernate: select i1_0.order_id,i1_0.product_id,i1_0.quantity from order_items i1_0 where i1_0.order_id=?
+order-service  | Hibernate: insert into orders (status,total_price) values (?,?)
+order-service  | Hibernate: insert into order_items (order_id,product_id,quantity) values (?,?,?)
+order-service  | Sent OrderPlaced event for order: 2
+order-service  | 2026-11-23T20:02:58.411Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Node 1 disconnected.
+order-service  | 2026-11-23T20:02:58.415Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Rebootstrapping with [kafka/172.19.0.2:9092]
+order-service  | 2026-11-23T20:02:58.416Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Node -1 disconnected.
+order-service  | 2026-11-23T20:02:58.416Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Cancelled in-flight METADATA request with correlation id 11 due to node -1 being disconnected (elapsed time since creation: 1ms, elapsed time since send: 1ms, throttle time: 0ms, request timeout: 30000ms)
+order-service  | 2026-11-23T20:02:58.418Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Bootstrap broker kafka:9092 (id: -1 rack: null isFenced: false) disconnected
+order-service  | 2026-11-23T20:02:58.516Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Node -1 disconnected.
+order-service  | 2026-11-23T20:02:58.516Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Connection to node -1 (kafka/172.19.0.2:9092) could not be established. Node may not be available.
+order-service  | 2026-11-23T20:02:58.516Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Bootstrap broker kafka:9092 (id: -1 rack: null isFenced: false) disconnected
+order-service  | 2026-11-23T20:02:58.735Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Node -1 disconnected.
+order-service  | 2026-11-23T20:02:58.735Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Connection to node -1 (kafka/172.19.0.2:9092) could not be established. Node may not be available.
+order-service  | 2026-11-23T20:02:58.735Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Bootstrap broker kafka:9092 (id: -1 rack: null isFenced: false) disconnected
+order-service  | 2026-11-23T20:02:58.735Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Rebootstrapping with [kafka/172.19.0.2:9092]
+order-service  | 2026-11-23T20:02:58.786Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Rebootstrapping with [kafka/172.19.0.2:9092]
+order-service  | 2026-11-23T20:02:58.837Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Rebootstrapping with [kafka/172.19.0.2:9092]
+order-service  | 2026-11-23T20:02:58.888Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Rebootstrapping with [kafka/172.19.0.2:9092]
+order-service  | 2026-11-23T20:02:58.939Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Rebootstrapping with [kafka/172.19.0.2:9092]
+order-service  | 2026-11-23T20:02:58.991Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Node -1 disconnected.
+order-service  | 2026-11-23T20:02:58.991Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Connection to node -1 (kafka/172.19.0.2:9092) could not be established. Node may not be available.
+order-service  | 2026-11-23T20:02:58.991Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Bootstrap broker kafka:9092 (id: -1 rack: null isFenced: false) disconnected
+order-service  | 2026-11-23T20:03:00.475Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Node -1 disconnected.
+order-service  | 2026-11-23T20:03:00.475Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Connection to node -1 (kafka/172.19.0.2:9092) could not be established. Node may not be available.
+order-service  | 2026-11-23T20:03:00.475Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Bootstrap broker kafka:9092 (id: -1 rack: null isFenced: false) disconnected
+order-service  | 2026-11-23T20:03:01.406Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Node -1 disconnected.
+order-service  | 2026-11-23T20:03:01.406Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Connection to node -1 (kafka/172.19.0.2:9092) could not be established. Node may not be available.
+order-service  | 2026-11-23T20:03:01.407Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] Bootstrap broker kafka:9092 (id: -1 rack: null isFenced: false) disconnected
+order-service  | 2026-11-23T20:03:02.422Z  WARN 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.NetworkClient   : [Producer clientId=order-service-producer-1] The metadata response from the cluster reported a recoverable issue with correlation id 14 : {order-events=UNKNOWN_TOPIC_OR_PARTITION}
+order-service  | 2026-11-23T20:03:02.422Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Cluster ID: 5L6g3nShT-eMCtK--X86sw
+order-service  | 2026-11-23T20:03:02.542Z  INFO 1 --- [order-service] [vice-producer-1] org.apache.kafka.clients.Metadata        : [Producer clientId=order-service-producer-1] Resetting the last seen epoch of partition order-events-0 to 0 since the associated topicId changed from null to h0XfboytTdOH6vBx720ENw
+order-service  | Hibernate: insert into orders (status,total_price) values (?,?)
+order-service  | Hibernate: insert into order_items (order_id,product_id,quantity) values (?,?,?)
+order-service  | Sent OrderPlaced event for order: 3
+order-service  | Hibernate: select o1_0.id,o1_0.status,o1_0.total_price from orders o1_0 where o1_0.id=?
+order-service  | Hibernate: select i1_0.order_id,i1_0.product_id,i1_0.quantity from order_items i1_0 where i1_0.order_id=?
+order-service  | Hibernate: select o1_0.id,o1_0.status,o1_0.total_price from orders o1_0 where o1_0.id=?
+order-service  | Hibernate: select i1_0.order_id,i1_0.product_id,i1_0.quantity from order_items i1_0 where i1_0.order_id=?
+order-service  | Hibernate: insert into orders (status,total_price) values (?,?)
+order-service  | Hibernate: insert into order_items (order_id,product_id,quantity) values (?,?,?)
+order-service  | Sent OrderPlaced event for order: 4
