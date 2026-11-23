@@ -12,6 +12,7 @@ import java.util.List;
 public class ProductController {
 
     private final ProductRepository productRepository;
+    private final ProductEventPublisher eventPublisher;
 
     @GetMapping
     public List<Product> all() {
@@ -26,7 +27,9 @@ public class ProductController {
     @PostMapping
     public Product create(@RequestBody Product product) {
         product.setId(null);
-        return productRepository.save(product);
+        Product saved = productRepository.save(product);
+        eventPublisher.created(saved);
+        return saved;
     }
 
     @PutMapping("/{id}")
@@ -37,16 +40,18 @@ public class ProductController {
             existing.setCategory(product.getCategory());
             existing.setPrice(product.getPrice());
             existing.setStock(product.getStock());
-            return ResponseEntity.ok(productRepository.save(existing));
+            Product saved = productRepository.save(existing);
+            eventPublisher.updated(saved);
+            return ResponseEntity.ok(saved);
         }).orElse(ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        if (!productRepository.existsById(id)) {
-            return ResponseEntity.notFound().build();
-        }
-        productRepository.deleteById(id);
-        return ResponseEntity.noContent().build();
+        return productRepository.findById(id).map(existing -> {
+            productRepository.delete(existing);
+            eventPublisher.deleted(existing);
+            return ResponseEntity.noContent().<Void>build();
+        }).orElse(ResponseEntity.notFound().build());
     }
 }
