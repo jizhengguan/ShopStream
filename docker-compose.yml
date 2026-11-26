@@ -1,4 +1,3 @@
-
 services:
   mysql-product:
     image: mysql:8.0
@@ -7,7 +6,7 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: productdb
     ports:
-      - "3307:3306" 
+      - "3307:3306"
     volumes:
       - product-data:/var/lib/mysql
     healthcheck:
@@ -23,7 +22,7 @@ services:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: orderdb
     ports:
-      - "3308:3306" 
+      - "3308:3306"
     volumes:
       - order-data:/var/lib/mysql
     healthcheck:
@@ -44,53 +43,25 @@ services:
       KAFKA_ADVERTISED_LISTENERS: 'PLAINTEXT://kafka:9092'
       KAFKA_CONTROLLER_QUORUM_VOTERS: '1@kafka:9093'
       KAFKA_CONTROLLER_LISTENER_NAMES: 'CONTROLLER'
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT'
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: 'CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT'
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
 
-  product-service:
-    build: ./product-service
-    container_name: product-service
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    command: ["redis-server", "--requirepass", "shopstream"]
     ports:
-      - "8081:8080"
-    environment:
-      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-product:3306/productdb?useSSL=false&allowPublicKeyRetrieval=true
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=root
-    depends_on:
-      mysql-product:
-        condition: service_healthy
-      kafka:
-        condition: service_started
-
-  order-service:
-    build: ./order-service
-    container_name: order-service
-    ports:
-      - "8082:8080"
-    environment:
-      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-order:3306/orderdb?useSSL=false&allowPublicKeyRetrieval=true
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=root
-      - PRODUCT_SERVICE_URL=http://product-service:8080
-    depends_on:
-      mysql-order:
-        condition: service_healthy
-      kafka:
-        condition: service_started
-
-  notification-service:
-    build: ./notification-service
-    container_name: notification-service
-    depends_on:
-      kafka:
-        condition: service_started
-      order-service:
-        condition: service_started
-      product-service:
-        condition: service_started
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "shopstream", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   elasticsearch:
     image: elasticsearch:9.5.5
@@ -111,6 +82,70 @@ services:
       timeout: 5s
       retries: 12
       start_period: 40s
+
+  product-service:
+    build: ./product-service
+    container_name: product-service
+    ports:
+      - "8081:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-product:3306/productdb?useSSL=false&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+      - SPRING_DATA_REDIS_HOST=redis
+      - SPRING_DATA_REDIS_PORT=6379
+      - SPRING_DATA_REDIS_PASSWORD=shopstream
+    depends_on:
+      mysql-product:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+      redis:
+        condition: service_healthy
+
+  order-service:
+    build: ./order-service
+    container_name: order-service
+    ports:
+      - "8082:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-order:3306/orderdb?useSSL=false&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+      - PRODUCT_SERVICE_URL=http://product-service:8080
+    depends_on:
+      mysql-order:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+
+  cart-service:
+    build: ./cart-service
+    container_name: cart-service
+    ports:
+      - "8084:8080"
+    environment:
+      - SPRING_DATA_REDIS_HOST=redis
+      - SPRING_DATA_REDIS_PORT=6379
+      - SPRING_DATA_REDIS_PASSWORD=shopstream
+      - ORDER_SERVICE_URL=http://order-service:8080
+    depends_on:
+      redis:
+        condition: service_healthy
+      order-service:
+        condition: service_started
+
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    depends_on:
+      kafka:
+        condition: service_started
+      order-service:
+        condition: service_started
+      product-service:
+        condition: service_started
+
   search-service:
     build: ./search-service
     container_name: search-service
@@ -123,7 +158,9 @@ services:
         condition: service_healthy
       kafka:
         condition: service_started
+
 volumes:
   product-data:
   order-data:
   es-data:
+  redis-data:

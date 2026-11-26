@@ -1,6 +1,7 @@
 package hu.unimiskolc.dwa.product_service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +13,7 @@ import java.util.List;
 public class ProductController {
 
     private final ProductRepository productRepository;
+    private final ProductQueryService productQueryService;
     private final ProductEventPublisher eventPublisher;
 
     @GetMapping
@@ -21,7 +23,8 @@ public class ProductController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Product> one(@PathVariable Long id) {
-        return productRepository.findById(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+        Product product = productQueryService.findById(id);
+        return product == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(product);
     }
 
     @PostMapping
@@ -33,6 +36,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
+    @CacheEvict(value = "products", key = "#id")
     public ResponseEntity<Product> update(@PathVariable Long id, @RequestBody Product product) {
         return productRepository.findById(id).map(existing -> {
             existing.setName(product.getName());
@@ -47,6 +51,7 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
+    @CacheEvict(value = "products", key = "#id")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         return productRepository.findById(id).map(existing -> {
             productRepository.delete(existing);

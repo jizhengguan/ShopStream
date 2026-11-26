@@ -1,6 +1,7 @@
 package hu.unimiskolc.dwa.product_service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,6 +17,7 @@ public class StockReservationService {
     private final ProductRepository productRepository;
     private final ProcessedOrderRepository processedOrderRepository;
 
+    @CacheEvict(value = "products", allEntries = true)
     @Transactional
     public Result reserve(Long orderId, List<OrderEvent.Line> lines) {
         if (processedOrderRepository.existsById(orderId)) {
