@@ -9,12 +9,9 @@ import java.util.concurrent.ConcurrentHashMap;
 @Component
 public class NotificationListener {
 
-    private static final String ORDER_EVENTS = "order-events";
-    private static final String INVENTORY_EVENTS = "inventory-events";
-
     private final Set<Long> notified = ConcurrentHashMap.newKeySet();
 
-    @KafkaListener(topics = ORDER_EVENTS, groupId = "notification-service")
+    @KafkaListener(topics = "${shopstream.topics.order-events:order-events}", groupId = "notification-service")
     public void onOrderEvent(NotificationMessage message) {
         String type = message.getType();
         if (type == null) {
@@ -29,7 +26,7 @@ public class NotificationListener {
         }
     }
 
-    @KafkaListener(topics = INVENTORY_EVENTS, groupId = "notification-service")
+    @KafkaListener(topics = "${shopstream.topics.inventory-events:inventory-events}", groupId = "notification-service")
     public void onInventoryEvent(NotificationMessage message) {
         String type = message.getType();
         if ("StockReserved".equals(type)) {

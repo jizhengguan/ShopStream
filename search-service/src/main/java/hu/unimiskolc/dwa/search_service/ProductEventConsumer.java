@@ -10,7 +10,7 @@ public class ProductEventConsumer {
 
     private final ProductSearchRepository repository;
 
-    @KafkaListener(topics = "product-events", groupId = "search-service")
+    @KafkaListener(topics = "${shopstream.topics.product-events:product-events}", groupId = "search-service")
     public void onProductEvent(ProductEvent event) {
         String type = event.getType();
         if (type == null) {

@@ -1,29 +1,38 @@
 package hu.unimiskolc.dwa.product_service;
 
 import org.apache.kafka.clients.admin.NewTopic;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.config.TopicBuilder;
 
+/**
+ * The topic names come from config-server (shopstream.topics.*).
+ */
 @Configuration
 public class KafkaTopicConfig {
 
-    public static final String ORDER_EVENTS = "order-events";
-    public static final String INVENTORY_EVENTS = "inventory-events";
-    public static final String PRODUCT_EVENTS = "product-events";
+    @Value("${shopstream.topics.order-events:order-events}")
+    private String orderEvents;
+
+    @Value("${shopstream.topics.inventory-events:inventory-events}")
+    private String inventoryEvents;
+
+    @Value("${shopstream.topics.product-events:product-events}")
+    private String productEvents;
 
     @Bean
-    public NewTopic orderEvents() {
-        return TopicBuilder.name(ORDER_EVENTS).partitions(3).replicas(1).build();
+    public NewTopic orderEventsTopic() {
+        return TopicBuilder.name(orderEvents).partitions(3).replicas(1).build();
     }
 
     @Bean
-    public NewTopic inventoryEvents() {
-        return TopicBuilder.name(INVENTORY_EVENTS).partitions(3).replicas(1).build();
+    public NewTopic inventoryEventsTopic() {
+        return TopicBuilder.name(inventoryEvents).partitions(3).replicas(1).build();
     }
 
     @Bean
-    public NewTopic productEvents() {
-        return TopicBuilder.name(PRODUCT_EVENTS).partitions(3).replicas(1).build();
+    public NewTopic productEventsTopic() {
+        return TopicBuilder.name(productEvents).partitions(3).replicas(1).build();
     }
 }
