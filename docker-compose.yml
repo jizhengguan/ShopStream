@@ -5,8 +5,6 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: productdb
-    ports:
-      - "3307:3306"
     volumes:
       - product-data:/var/lib/mysql
     healthcheck:
@@ -21,8 +19,6 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: orderdb
-    ports:
-      - "3308:3306"
     volumes:
       - order-data:/var/lib/mysql
     healthcheck:
@@ -34,8 +30,6 @@ services:
   kafka:
     image: apache/kafka:4.0.0
     container_name: kafka
-    ports:
-      - "9092:9092"
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: 'broker,controller'
@@ -53,8 +47,6 @@ services:
     image: redis:7-alpine
     container_name: redis
     command: ["redis-server", "--requirepass", "shopstream"]
-    ports:
-      - "6379:6379"
     volumes:
       - redis-data:/data
     healthcheck:
@@ -72,8 +64,6 @@ services:
       - xpack.security.http.ssl.enabled=false
       - ingest.geoip.downloader.enabled=false
       - ES_JAVA_OPTS=-Xms512m -Xmx512m
-    ports:
-      - "9200:9200"
     volumes:
       - es-data:/usr/share/elasticsearch/data
     healthcheck:
@@ -86,22 +76,31 @@ services:
   discovery-server:
     build: ./discovery-server
     container_name: discovery-server
-    ports:
-      - "8761:8761"
+
+  config-server:
+    build: ./config-server
+    container_name: config-server
+    volumes:
+      - ./config-repo:/config-repo:ro
+    environment:
+      - EUREKA_URL=http://discovery-server:8761/eureka/
+    depends_on:
+      discovery-server:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8888/product-service/default || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
 
   product-service:
     build: ./product-service
     container_name: product-service
-    ports:
-      - "8081:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-product:3306/productdb?useSSL=false&allowPublicKeyRetrieval=true
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=root
       - SPRING_DATA_REDIS_HOST=redis
-      - SPRING_DATA_REDIS_PORT=6379
       - SPRING_DATA_REDIS_PASSWORD=shopstream
-      - EUREKA_URL=http://discovery-server:8761/eureka/
     depends_on:
       mysql-product:
         condition: service_healthy
@@ -111,18 +110,16 @@ services:
         condition: service_healthy
       discovery-server:
         condition: service_started
+      config-server:
+        condition: service_healthy
 
   product-service-2:
     build: ./product-service
     container_name: product-service-2
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-product:3306/productdb?useSSL=false&allowPublicKeyRetrieval=true
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=root
       - SPRING_DATA_REDIS_HOST=redis
-      - SPRING_DATA_REDIS_PORT=6379
       - SPRING_DATA_REDIS_PASSWORD=shopstream
-      - EUREKA_URL=http://discovery-server:8761/eureka/
       - SERVER_PORT=8081
     depends_on:
       mysql-product:
@@ -133,17 +130,14 @@ services:
         condition: service_healthy
       discovery-server:
         condition: service_started
+      config-server:
+        condition: service_healthy
 
   order-service:
     build: ./order-service
     container_name: order-service
-    ports:
-      - "8082:8080"
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-order:3306/orderdb?useSSL=false&allowPublicKeyRetrieval=true
-      - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=root
-      - EUREKA_URL=http://discovery-server:8761/eureka/
     depends_on:
       mysql-order:
         condition: service_healthy
@@ -151,17 +145,15 @@ services:
         condition: service_started
       discovery-server:
         condition: service_started
+      config-server:
+        condition: service_healthy
 
   cart-service:
     build: ./cart-service
     container_name: cart-service
-    ports:
-      - "8084:8080"
     environment:
       - SPRING_DATA_REDIS_HOST=redis
-      - SPRING_DATA_REDIS_PORT=6379
       - SPRING_DATA_REDIS_PASSWORD=shopstream
-      - EUREKA_URL=http://discovery-server:8761/eureka/
     depends_on:
       redis:
         condition: service_healthy
@@ -169,12 +161,11 @@ services:
         condition: service_started
       discovery-server:
         condition: service_started
+      config-server:
+        condition: service_healthy
 
   notification-service:
     build: ./notification-service
-    container_name: notification-service
-    environment:
-      - EUREKA_URL=http://discovery-server:8761/eureka/
     depends_on:
       kafka:
         condition: service_started
@@ -184,15 +175,13 @@ services:
         condition: service_started
       discovery-server:
         condition: service_started
+      config-server:
+        condition: service_healthy
 
   search-service:
     build: ./search-service
-    container_name: search-service
-    ports:
-      - "8083:8080"
     environment:
       - SPRING_ELASTICSEARCH_URIS=http://elasticsearch:9200
-      - EUREKA_URL=http://discovery-server:8761/eureka/
     depends_on:
       elasticsearch:
         condition: service_healthy
@@ -200,6 +189,8 @@ services:
         condition: service_started
       discovery-server:
         condition: service_started
+      config-server:
+        condition: service_healthy
 
   api-gateway:
     build: ./api-gateway
