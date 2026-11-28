@@ -3,22 +3,5 @@ server:
 spring:
   application:
     name: search-service
-  elasticsearch:
-    uris: ${SPRING_ELASTICSEARCH_URIS:http://localhost:9200}
-  kafka:
-    bootstrap-servers: kafka:9092
-    consumer:
-      group-id: search-service
-      auto-offset-reset: earliest
-      key-deserializer: org.apache.kafka.common.serialization.LongDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
-      properties:
-        spring.json.trusted.packages: hu.unimiskolc.dwa
-        spring.json.use.type.headers: false
-        spring.json.value.default.type: hu.unimiskolc.dwa.search_service.ProductEvent
-eureka:
-  client:
-    service-url:
-      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
-  instance:
-    prefer-ip-address: true
+  config:
+    import: optional:configserver:http://config-server:8888

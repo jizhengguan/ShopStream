@@ -1,0 +1,18 @@
+# Shared configuration for every ShopStream service.
+# The services read this file from config-server on start-up.
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://discovery-server:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+spring:
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+
+shopstream:
+  topics:
+    order-events: order-events
+    inventory-events: inventory-events
+    product-events: product-events
